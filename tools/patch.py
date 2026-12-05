@@ -75,6 +75,16 @@ def manifest(s):
             android:label="@string/kadran_editor_title"
             android:parentActivityName="com.matali.kadran.KadranActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.matali.kadran.studio.StudioActivity"
+            android:exported="false"
+            android:label="@string/studio_title"
+            android:parentActivityName="com.matali.kadran.KadranActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.matali.kadran.studio.CropActivity"
+            android:exported="false"
+            android:label="@string/kadran_crop_title" />
 """
     s = must_sub(r'(<activity\s+android:name="\.activities\.ControlCenterv2")', ours + r"        \1", s)
     return s

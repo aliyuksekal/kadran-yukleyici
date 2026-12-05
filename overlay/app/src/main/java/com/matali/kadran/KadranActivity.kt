@@ -50,6 +50,10 @@ class KadranActivity : AbstractGBActivity() {
         if (uri != null) Watch.install(this, uri)
     }
 
+    private val openHwt = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) startActivity(com.matali.kadran.studio.StudioActivity.open(this, uri))
+    }
+
     private val askPermissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         if (result.values.any { !it }) Toast.makeText(this, R.string.kadran_permissions_denied, Toast.LENGTH_LONG).show()
     }
@@ -73,6 +77,8 @@ class KadranActivity : AbstractGBActivity() {
             if (Watch.ready(Watch.current())) pickFile.launch(arrayOf("*/*"))
             else Toast.makeText(this, R.string.kadran_install_need_connection, Toast.LENGTH_LONG).show()
         }
+        findViewById<MaterialButton>(R.id.studio_open_hwt).setOnClickListener { openHwt.launch(arrayOf("*/*")) }
+        findViewById<MaterialButton>(R.id.studio_from_mine).setOnClickListener { startFromMine() }
         findViewById<MaterialButton>(R.id.kadran_advanced).setOnClickListener {
             startActivity(Intent(this, ControlCenterv2::class.java))
         }
@@ -90,6 +96,7 @@ class KadranActivity : AbstractGBActivity() {
         if (getSharedPreferences("kadran", MODE_PRIVATE).getBoolean("intro_done", false)) requestPermissionsIfNeeded()
         refreshWatch()
         refreshFaces()
+        refreshProjects()
     }
 
     override fun onDestroy() {
@@ -180,6 +187,87 @@ class KadranActivity : AbstractGBActivity() {
             return
         }
         sendFace(this, io, main, face)
+    }
+
+    // ---------------- stüdyo ----------------
+
+    /** Uygulamadaki hazır kadranlardan birini stüdyoda açmak için .hwt'ye çevirir. */
+    private fun startFromMine() {
+        val faces = FaceStore.load(this)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.studio_from_mine)
+            .setItems(faces.map { it.name }.toTypedArray()) { _, i ->
+                val face = faces[i]
+                io.execute {
+                    val f = runCatching {
+                        val dir = com.matali.kadran.studio.StudioActivity.dir(this)
+                        var out = java.io.File(dir, face.name + ".hwt"); var n = 2
+                        while (out.exists()) { out = java.io.File(dir, "${face.name} $n.hwt"); n++ }
+                        HwtBuilder.write(FaceRenderer.build(this, face), face.name, out)
+                    }.getOrNull()
+                    main.post { if (f != null) startActivity(com.matali.kadran.studio.StudioActivity.open(this, f)) }
+                }
+            }
+            .setNegativeButton(R.string.studio_cancel, null).show()
+    }
+
+    private fun refreshProjects() {
+        val list = findViewById<LinearLayout>(R.id.studio_project_list)
+        list.removeAllViews()
+        val files = com.matali.kadran.studio.StudioActivity.dir(this).listFiles { f -> f.name.endsWith(".hwt") }
+            ?.sortedByDescending { it.lastModified() }.orEmpty()
+        if (files.isEmpty()) return
+        list.addView(TextView(this).apply {
+            setText(R.string.studio_projects)
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall)
+            setPadding(0, 8, 0, 8)
+        })
+        val inflater = LayoutInflater.from(this)
+        for (f in files) {
+            val item = inflater.inflate(R.layout.kadran_face_item, list, false)
+            item.findViewById<TextView>(R.id.kadran_item_name).text = f.nameWithoutExtension
+            item.findViewById<TextView>(R.id.kadran_item_kind).text =
+                java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(f.lastModified())) +
+                    "\n" + getString(R.string.studio_long_press_delete)
+            val preview = item.findViewById<ImageView>(R.id.kadran_item_preview)
+            io.execute {
+                val bmp = runCatching {
+                    java.util.zip.ZipFile(f).use { z ->
+                        val e = z.getEntry("preview/icon_small.jpg") ?: z.getEntry("preview/cover.jpg")
+                        z.getInputStream(e).use { android.graphics.BitmapFactory.decodeStream(it) }
+                    }
+                }.getOrNull()
+                main.post { if (bmp != null) preview.setImageBitmap(roundBitmap(bmp)) }
+            }
+            item.findViewById<MaterialButton>(R.id.kadran_item_edit).setOnClickListener {
+                startActivity(com.matali.kadran.studio.StudioActivity.open(this, f))
+            }
+            val send = item.findViewById<MaterialButton>(R.id.kadran_item_send)
+            send.setOnClickListener {
+                val uri = androidx.core.content.FileProvider.getUriForFile(this, packageName + ".screenshot_provider", f)
+                Watch.install(this, uri)
+            }
+            send.setOnLongClickListener {
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                    .setMessage(getString(R.string.studio_delete_ask, f.nameWithoutExtension))
+                    .setPositiveButton(R.string.studio_delete) { _, _ -> f.delete(); refreshProjects() }
+                    .setNegativeButton(R.string.studio_cancel, null).show()
+                true
+            }
+            item.setOnLongClickListener { send.performLongClick() }
+            list.addView(item)
+        }
+    }
+
+    private fun roundBitmap(b: android.graphics.Bitmap): android.graphics.Bitmap {
+        val s = minOf(b.width, b.height)
+        val out = android.graphics.Bitmap.createBitmap(s, s, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(out)
+        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        c.drawCircle(s / 2f, s / 2f, s / 2f, p)
+        p.xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN)
+        c.drawBitmap(b, ((s - b.width) / 2).toFloat(), ((s - b.height) / 2).toFloat(), p)
+        return out
     }
 
     // ---------------- görünüm ----------------
