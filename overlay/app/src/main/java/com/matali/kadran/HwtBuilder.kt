@@ -6,7 +6,6 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.security.MessageDigest
 import java.util.IdentityHashMap
 import java.util.zip.CRC32
 import java.util.zip.ZipEntry
@@ -30,21 +29,19 @@ object HwtBuilder {
     /** .hwt dosyasını yazar ve döndürür. */
     fun write(spec: FaceSpec, title: String, out: File): File {
         val preview = FaceRenderer.preview(spec)
-        val bin = buildBin(spec, title, FaceRenderer.preview(spec, 250))
-        val inner = zip(listOf("watchface.bin" to bin))
+        // Gerçek bir GT 5 kadranındaki gibi: com.huawei.watchface doğrudan ikili dosya
+        val bin = buildBin(spec, title, FaceRenderer.preview(spec, 250), FaceRenderer.preview(spec, round = false))
         val description = descriptionXml(title).toByteArray(Charsets.UTF_8)
         val cover = jpeg(preview, 960)
         val icon = jpeg(preview, 390)
-        val hashes = listOf(description, inner).joinToString(",") { sha256(it) }
         out.parentFile?.mkdirs()
         out.writeBytes(
             zip(
                 listOf(
                     "description.xml" to description,
-                    "com.huawei.watchface" to inner,
+                    "com.huawei.watchface" to bin,
                     "preview/cover.jpg" to cover,
                     "preview/icon_small.jpg" to icon,
-                    "hashCode" to hashes.toByteArray(Charsets.UTF_8),
                 ),
             ),
         )
@@ -62,27 +59,31 @@ object HwtBuilder {
   <screen>$SCREEN</screen>
   <version>$VERSION</version>
   <font>Default</font>
+  <font-cn>默认</font-cn>
+  <briefinfo>{}</briefinfo>
 </HwTheme>
 """
     }
 
     // ---------------- watchface.bin ----------------
 
-    fun buildBin(spec: FaceSpec, title: String, thumbnail: Bitmap): ByteArray {
+    fun buildBin(spec: FaceSpec, title: String, thumbnail: Bitmap, fullPreview: Bitmap): ByteArray {
         // Resim 001 her zaman küçük önizleme (250×250).
         val images = mutableListOf(thumbnail)
         val index = IdentityHashMap<Bitmap, Int>()
         fun ref(b: Bitmap): Int = index.getOrPut(b) { images.add(b); images.size - 1 }
+        // Arka plan grubunun tam ekran önizlemesi (gerçek kadranlarda da var)
+        val previewIndex = ref(fullPreview)
 
         val groups = sortedMapOf<Int, MutableList<ByteArray>>()
         for (l in spec.layers) {
             val list = groups.getOrPut(l.group) { mutableListOf() }
             val i = list.size
             val layer = when (l) {
-                is FaceSpec.ImageLayer -> layer(i, "image", msg(imageRef(1, ref(l.image)), blob(2, point(l.x, l.y))))
+                is FaceSpec.ImageLayer -> layer(i, "image", msg(imageRef(1, ref(l.image)), blob(2, point(l.x, l.y)), int(5, 0)))
                 is FaceSpec.DigitLayer -> layer(
                     i, "digit",
-                    msg(*l.images.map { imageRef(1, ref(it)) }.toTypedArray(), blob(2, point(l.x, l.y)), int(3, l.source)),
+                    msg(*l.images.map { imageRef(1, ref(it)) }.toTypedArray(), blob(2, point(l.x, l.y)), int(3, l.source), int(6, 0)),
                 )
                 is FaceSpec.HandLayer -> {
                     val side = 2 * maxOf(l.pivotX, l.pivotY)
@@ -91,7 +92,7 @@ object HwtBuilder {
                         i, "hand",
                         msg(
                             imageRef(1, ref(l.image)), blob(2, rect(x, x, side, side)), blob(3, point(l.pivotX, l.pivotY)),
-                            int(4, 0), int(5, 360), int(6, l.source),
+                            int(4, 0), int(5, 360), int(6, l.source), int(9, 0),
                         ),
                     )
                 }
@@ -100,7 +101,7 @@ object HwtBuilder {
                     msg(
                         blob(1, rect(l.rect.left, l.rect.top, l.rect.width(), l.rect.height())),
                         blob(2, msg(int(1, Color.red(l.color)), int(2, Color.green(l.color)), int(3, Color.blue(l.color)), int(4, Color.alpha(l.color)))),
-                        int(3, l.font), int(4, 1), int(5, l.source),
+                        int(3, l.font), int(4, 1), int(5, l.source), int(7, 0),
                     ),
                 )
             }
@@ -108,8 +109,11 @@ object HwtBuilder {
         }
 
         val parts = mutableListOf<ByteArray>()
-        for ((label, layers) in groups) {
-            val g = msg(int(1, label), int(2, 0), int(3, 0), blob(4, ByteArray(0)), *layers.map { blob(5, it) }.toTypedArray())
+        val order = groups.keys.sortedBy { if (it == 0) -1 else -it } // 0, sonra 2, sonra 1 (örnek kadrandaki sıra)
+        for (label in order) {
+            val layers = groups.getValue(label)
+            val preview = if (label == 0) imageRef(4, previewIndex) else blob(4, ByteArray(0))
+            val g = msg(int(1, label), int(2, 0), preview, *layers.map { blob(5, it) }.toTypedArray())
             parts.add(blob(1, g))
         }
         val titleBytes = title.toByteArray(Charsets.UTF_8)
@@ -237,9 +241,6 @@ object HwtBuilder {
         flat.compress(Bitmap.CompressFormat.JPEG, 90, o)
         return o.toByteArray()
     }
-
-    private fun sha256(d: ByteArray): String =
-        MessageDigest.getInstance("SHA-256").digest(d).joinToString("") { "%02X".format(it) }
 
     private fun xmlEscape(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 }

@@ -73,6 +73,15 @@ jobs:
           mkdir -p ../out
           cp app/build/outputs/apk/mainline/release/*.apk "../out/KadranYukleyici-1.0.${{ github.run_number }}.apk"
 
+      - name: Örnek kadranları üret (önizleme ve .hwt)
+        continue-on-error: true
+        working-directory: gb
+        env:
+          KADRAN_OUT: ${{ github.workspace }}/out/ornek
+        run: |
+          ./gradlew --no-configuration-cache testMainlineDebugUnitTest --tests "com.matali.kadran.FaceBuildTest"
+          ls -la "$KADRAN_OUT"
+
       - uses: actions/upload-artifact@v4
         with:
           name: KadranYukleyici-1.0.${{ github.run_number }}
@@ -86,4 +95,6 @@ jobs:
           body: |
             APK dosyasını telefonuna indirip kur.
             İlk önce "Deneme kadranı"nı saate yükle.
-          files: out/*.apk
+          files: |
+            out/*.apk
+            out/ornek/*

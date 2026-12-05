@@ -54,6 +54,8 @@ class FaceSpec(val title: String) {
         const val HAND_MINUTE = 153
         const val HAND_SECOND = 154
         const val WEEKDAY_TEXT = 231
+        /** Gün adı resmi (7 resim, Pazartesi'den başlar). */
+        const val WEEKDAY = 52
 
         /** Saatin yerleşik yazı tipi: Roboto 26 px. */
         const val FONT_ROBOTO_26 = 149
@@ -161,6 +163,38 @@ object FaceRenderer {
         spec.layers.add(FaceSpec.DigitLayer(group, d.images, x + d.w + gap, y, ones))
     }
 
+    /** Pazartesi'den başlayan 7 gün adı resmi (telefon dilinde, büyük harf). */
+    private fun weekdays(size: Float, color: Int): Digits {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD); textSize = size; this.color = color
+            textAlign = Paint.Align.CENTER
+        }
+        val locale = Locale.getDefault()
+        val sym = java.text.DateFormatSymbols.getInstance(locale).shortWeekdays
+        val order = intArrayOf(Calendar.MONDAY, Calendar.TUESDAY, Calendar.WEDNESDAY, Calendar.THURSDAY, Calendar.FRIDAY, Calendar.SATURDAY, Calendar.SUNDAY)
+        val names = order.map { sym[it].replace(".", "").uppercase(locale) }
+        var top = 0; var bottom = 0; var width = 0
+        val r = Rect()
+        for (n in names) {
+            p.getTextBounds(n, 0, n.length, r)
+            top = min(top, r.top); bottom = max(bottom, r.bottom)
+            width = max(width, p.measureText(n).roundToInt())
+        }
+        val w = width + 4
+        val h = bottom - top + 4
+        val list = names.map { n ->
+            val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            Canvas(b).drawText(n, w / 2f, (2 - top).toFloat(), p)
+            b
+        }
+        return Digits(list, w, h)
+    }
+
+    private fun addWeekday(spec: FaceSpec, color: Int, size: Float, centerX: Int, top: Int) {
+        val wd = weekdays(size, color)
+        spec.layers.add(FaceSpec.DigitLayer(2, wd.images, centerX - wd.w / 2, top, FaceSpec.WEEKDAY))
+    }
+
     private fun colon(canvas: Canvas, cx: Float, cy: Float, h: Int, color: Int) {
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
         val r = max(4f, h * 0.06f)
@@ -200,7 +234,7 @@ object FaceRenderer {
         if (s.showDate) {
             val small = digits(40f, typeface(0), s.mainColor)
             addPair(spec, 2, small, C - small.w, 392, FaceSpec.DATE_TENS, FaceSpec.DATE_ONES)
-            spec.layers.add(FaceSpec.TextLayer(2, Rect(C - 100, 48, C + 100, 84), s.accentColor, FaceSpec.FONT_ROBOTO_26, 26f, FaceSpec.WEEKDAY_TEXT))
+            addWeekday(spec, s.accentColor, 30f, C, 52)
         }
     }
 
@@ -288,7 +322,7 @@ object FaceRenderer {
         colon(bg, x0 + d.w * 2 + colonW / 2f, C.toFloat(), d.h, s.accentColor)
         addPair(spec, 1, d, x0 + d.w * 2 + colonW, y, FaceSpec.MINUTE_TENS, FaceSpec.MINUTE_ONES)
         if (s.showDate) {
-            spec.layers.add(FaceSpec.TextLayer(2, Rect(C - 110, C - d.h / 2 - 62, C + 110, C - d.h / 2 - 26), s.accentColor, FaceSpec.FONT_ROBOTO_26, 26f, FaceSpec.WEEKDAY_TEXT))
+            addWeekday(spec, s.accentColor, 28f, C, C - d.h / 2 - 60)
             val small = digits(38f, typeface(0), s.mainColor)
             addPair(spec, 2, small, C - small.w, C + d.h / 2 + 30, FaceSpec.DATE_TENS, FaceSpec.DATE_ONES)
         }
@@ -313,6 +347,7 @@ object FaceRenderer {
                         FaceSpec.HOUR_TENS -> hour / 10; FaceSpec.HOUR_ONES -> hour % 10
                         FaceSpec.MINUTE_TENS -> minute / 10; FaceSpec.MINUTE_ONES -> minute % 10
                         FaceSpec.DATE_TENS -> day / 10; FaceSpec.DATE_ONES -> day % 10
+                        FaceSpec.WEEKDAY -> (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7
                         else -> 0
                     }
                     c.drawBitmap(l.images[v.coerceIn(0, l.images.size - 1)], l.x.toFloat(), l.y.toFloat(), p)
