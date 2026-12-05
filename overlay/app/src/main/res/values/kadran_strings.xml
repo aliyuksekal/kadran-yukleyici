@@ -142,4 +142,8 @@
     <string name="kadran_crop_reset">Reset</string>
     <string name="kadran_crop_done">Done</string>
     <string name="kadran_crop_failed">The picture could not be opened.</string>
+    <string name="studio_auto">Match colours to background</string>
+    <string name="studio_auto_done">Digit and hand colours were matched to the background. Use Undo if you don\'t like it.</string>
+    <string name="studio_auto_none">The colours are already easy to read.</string>
+    <string name="kadran_auto_done">Colours were matched to the background.</string>
 </resources>

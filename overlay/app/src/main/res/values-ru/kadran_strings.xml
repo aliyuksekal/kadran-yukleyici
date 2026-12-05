@@ -142,4 +142,8 @@
     <string name="kadran_crop_reset">Сброс</string>
     <string name="kadran_crop_done">Готово</string>
     <string name="kadran_crop_failed">Не удалось открыть картинку.</string>
+    <string name="studio_auto">Подобрать цвета к фону</string>
+    <string name="studio_auto_done">Цвета цифр и стрелок подобраны к фону. Если не нравится, нажмите «Отменить».</string>
+    <string name="studio_auto_none">Цвета уже хорошо читаются.</string>
+    <string name="kadran_auto_done">Цвета подобраны к фону.</string>
 </resources>

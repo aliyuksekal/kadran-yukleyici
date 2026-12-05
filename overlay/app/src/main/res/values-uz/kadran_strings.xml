@@ -142,4 +142,8 @@
     <string name="kadran_crop_reset">Asliga qaytarish</string>
     <string name="kadran_crop_done">Tayyor</string>
     <string name="kadran_crop_failed">Rasm ochilmadi.</string>
+    <string name="studio_auto">Ranglarni fonga moslash</string>
+    <string name="studio_auto_done">Raqam va strelka ranglari fonga moslandi. Yoqmasa, Bekor qilish tugmasini bosing.</string>
+    <string name="studio_auto_none">Ranglar allaqachon yaxshi o‘qiladi.</string>
+    <string name="kadran_auto_done">Ranglar fonga moslandi.</string>
 </resources>

@@ -113,6 +113,13 @@ class StudioActivity : AbstractGBActivity() {
         findViewById<MaterialButton>(R.id.studio_undo).setOnClickListener { undoLast() }
         findViewById<MaterialButton>(R.id.studio_layers).setOnClickListener { showLayers() }
         findViewById<MaterialButton>(R.id.studio_add).setOnClickListener { addImage() }
+        findViewById<MaterialButton>(R.id.studio_auto).setOnClickListener {
+            push()
+            val n = autoColors(force = true)
+            Toast.makeText(this, if (n > 0) getString(R.string.studio_auto_done) else getString(R.string.studio_auto_none), Toast.LENGTH_SHORT).show()
+            if (n == 0) undo.removeLastOrNull()
+            refresh()
+        }
         findViewById<MaterialButton>(R.id.studio_save).setOnClickListener { askName { save(send = false) } }
         findViewById<MaterialButton>(R.id.studio_send).setOnClickListener {
             if (!Watch.ready(Watch.current())) Toast.makeText(this, R.string.kadran_install_need_connection, Toast.LENGTH_LONG).show()
@@ -273,7 +280,9 @@ class StudioActivity : AbstractGBActivity() {
                 e.setPivot((px * b.width / old.width.toFloat()).roundToInt(), (py * b.height / old.height.toFloat()).roundToInt())
             }
             d.replaceImage(e, 0, b)
-            d.rebuild(); reselect(layer); refresh()
+            d.rebuild(); reselect(layer)
+            if (isBackgroundLike(e)) afterBackgroundChange()
+            refresh()
         }
         pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
@@ -284,8 +293,11 @@ class StudioActivity : AbstractGBActivity() {
         pendingCrop = { b ->
             push()
             val scaled = if (b.width > d.size || b.height > d.size) ImageOps.scale(b, d.size.toFloat() / maxOf(b.width, b.height)) else b
-            val e = d.addImageLayer(scaled, (d.size - scaled.width) / 2, (d.size - scaled.height) / 2)
-            reselect(e?.layer); refresh()
+            val big = scaled.width * scaled.height >= d.size * d.size * 0.4f
+            val e = d.addImageLayer(scaled, (d.size - scaled.width) / 2, (d.size - scaled.height) / 2, asBackground = big)
+            reselect(e?.layer)
+            if (big) afterBackgroundChange()
+            refresh()
         }
         pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
@@ -382,6 +394,71 @@ class StudioActivity : AbstractGBActivity() {
                 d.rebuild(); reselect(layer); refresh()
             }
             .setNegativeButton(R.string.studio_cancel, null).show()
+    }
+
+    private fun isBackgroundLike(e: Element): Boolean {
+        val d = doc ?: return false
+        if (e.kind != Kind.IMAGE || e.group != 0) return false
+        val img = e.imageRefs().firstOrNull()?.let { d.images.getOrNull(it) } ?: return false
+        return img.width * img.height >= d.size * d.size * 0.4f
+    }
+
+    private fun afterBackgroundChange() {
+        if (autoColors(force = false) > 0) Toast.makeText(this, R.string.studio_auto_done, Toast.LENGTH_LONG).show()
+    }
+
+    /** Ön plandaki parçalar (rakam, ibre, yazı, göstergeler) arka plan üstünde okunur mu? Değilse rengini ayarlar. */
+    private fun isForeground(e: Element) = e.kind != Kind.WIDGET && e.kind != Kind.OTHER &&
+        (e.group != 0 || e.kind == Kind.DIGIT || e.kind == Kind.NUMBER || e.kind == Kind.HAND || e.kind == Kind.TEXT)
+
+    /** Döner: rengi değişen parça sayısı. */
+    @Suppress("UNUSED_PARAMETER")
+    private fun autoColors(force: Boolean): Int {
+        val d = doc ?: return 0
+        val bg = StudioRenderer.render(d, only = { !isForeground(it) })
+        // her resim için: üstünde durduğu arka planların ortalaması
+        val bgFor = HashMap<Int, MutableList<Int>>()
+        var changed = 0
+        for (e in d.elements) {
+            if (!isForeground(e)) continue
+            val r = StudioRenderer.bounds(d, e)
+            val under = com.matali.kadran.ColorTools.average(bg, r) ?: continue
+            if (e.kind == Kind.TEXT) {
+                val c = com.matali.kadran.ColorTools.readableOn(under, e.textColor(), 4.5)
+                if (c != e.textColor()) { e.setTextColor(c); changed++ }
+                continue
+            }
+            for (idx in e.imageRefs().distinct()) bgFor.getOrPut(idx) { mutableListOf() } += under
+        }
+        for ((idx, unders) in bgFor) {
+            val img = d.images.getOrNull(idx) ?: continue
+            if (!img.supported) continue
+            val base = originals[idx] ?: img.bitmap()
+            val own = com.matali.kadran.ColorTools.average(base) ?: continue
+            val avg = android.graphics.Color.rgb(
+                unders.map { android.graphics.Color.red(it) }.average().toInt(),
+                unders.map { android.graphics.Color.green(it) }.average().toInt(),
+                unders.map { android.graphics.Color.blue(it) }.average().toInt(),
+            )
+            val lOwn = com.matali.kadran.ColorTools.luminance(own)
+            val worst = unders.minOf { com.matali.kadran.ColorTools.contrast(lOwn, com.matali.kadran.ColorTools.luminance(it)) }
+            if (worst >= 3.0) continue
+            // rengin tonu korunur, sadece açılır/koyulaşır; olmazsa beyaz/siyah
+            val target = com.matali.kadran.ColorTools.readableOn(avg, brightest(base, own), 4.5)
+            originals.putIfAbsent(idx, base)
+            d.images[idx] = HImage.of(ImageOps.tint(base, target))
+            changed++
+        }
+        d.rebuild()
+        return changed
+    }
+
+    /** Resmin en açık tonu (boyamada beyaz noktaların rengi olur). */
+    private fun brightest(b: Bitmap, fallback: Int): Int {
+        val hsv = FloatArray(3)
+        android.graphics.Color.colorToHSV(fallback, hsv)
+        hsv[2] = 1f
+        return android.graphics.Color.HSVToColor(hsv)
     }
 
     private fun showLayers() {

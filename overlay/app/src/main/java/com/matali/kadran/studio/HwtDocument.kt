@@ -251,7 +251,7 @@ class HwtDocument private constructor(
     }
 
     /** Arka plan grubuna yeni bir resim katmanı ekler (en üste). */
-    fun addImageLayer(b: Bitmap, x: Int, y: Int): Element? {
+    fun addImageLayer(b: Bitmap, x: Int, y: Int, asBackground: Boolean = false): Element? {
         val g = groups().firstOrNull() ?: return null
         val gl = g.msg()
         val idx = addImage(b)
@@ -263,9 +263,16 @@ class HwtDocument private constructor(
             PField.int(5, 0),
         )
         val layer = PField.message(5, PField.int(1, count.toLong()), PField.int(2, 1), body)
-        // katmanlar grup içinde son 5 numaralı alandan sonra gelir
-        val lastLayer = gl.indexOfLast { it.field == 5 }
-        if (lastLayer >= 0) gl.add(lastLayer + 1, layer) else gl.add(layer)
+        if (asBackground) {
+            // büyük resim: asıl arka planın hemen üstüne, süslerin ve rakamların altına
+            val firstLayer = gl.indexOfFirst { it.field == 5 }
+            if (firstLayer >= 0) gl.add(firstLayer + 1, layer) else gl.add(layer)
+        } else {
+            // katmanlar grup içinde son 5 numaralı alandan sonra gelir
+            val lastLayer = gl.indexOfLast { it.field == 5 }
+            if (lastLayer >= 0) gl.add(lastLayer + 1, layer) else gl.add(layer)
+        }
+        renumber(gl, 5)
         rebuild()
         return elements.firstOrNull { it.layer === layer }
     }

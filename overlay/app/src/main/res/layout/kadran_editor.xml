@@ -127,6 +127,14 @@
             android:layout_marginTop="8dp"
             android:text="@string/kadran_pick_photo" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/kadran_ed_auto"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/studio_auto" />
+
         <TextView
             style="@style/KadranSection"
             android:text="@string/kadran_main_color" />

@@ -142,4 +142,8 @@
     <string name="kadran_crop_reset">Sıfırla</string>
     <string name="kadran_crop_done">Tamam</string>
     <string name="kadran_crop_failed">Resim açılamadı.</string>
+    <string name="studio_auto">Renkleri arka plana uydur</string>
+    <string name="studio_auto_done">Rakam ve ibre renkleri arka plana uyduruldu. Beğenmezsen Geri al\'a bas.</string>
+    <string name="studio_auto_none">Renkler zaten okunuyor.</string>
+    <string name="kadran_auto_done">Renkler arka plana uyduruldu.</string>
 </resources>

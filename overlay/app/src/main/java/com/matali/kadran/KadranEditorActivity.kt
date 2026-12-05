@@ -107,6 +107,7 @@ class KadranEditorActivity : AbstractGBActivity() {
             if (t == BackgroundType.PHOTO && style.photoPath == null) launchPhoto()
         }
         findViewById<MaterialButton>(R.id.kadran_ed_photo).setOnClickListener { launchPhoto() }
+        findViewById<MaterialButton>(R.id.kadran_ed_auto).setOnClickListener { autoColors(usePhotoAccent = false, announce = true) }
 
         swatches(R.id.kadran_ed_bg1, { style.bgColor1 }) { c -> update { it.copy(bgColor1 = c) } }
         swatches(R.id.kadran_ed_bg2, { style.bgColor2 }) { c -> update { it.copy(bgColor2 = c) } }
@@ -209,7 +210,59 @@ class KadranEditorActivity : AbstractGBActivity() {
                 contentResolver.openInputStream(uri)!!.use { input -> dest.outputStream().use { input.copyTo(it) } }
             }.isSuccess
             main.post {
-                if (ok) update { it.copy(bgType = BackgroundType.PHOTO, photoPath = dest.path) }
+                if (ok) {
+                    update { it.copy(bgType = BackgroundType.PHOTO, photoPath = dest.path) }
+                    autoColors(usePhotoAccent = true, announce = true)
+                }
+            }
+        }
+    }
+
+    /** Rakam ve vurgu rengini arka plan üstünde okunur yapar. */
+    private fun autoColors(usePhotoAccent: Boolean, announce: Boolean) {
+        val snapshot = style
+        io.execute {
+            val photo = if (snapshot.bgType == BackgroundType.PHOTO) snapshot.photoPath?.let { path ->
+                runCatching {
+                    val o = android.graphics.BitmapFactory.Options().apply { inSampleSize = 8 }
+                    android.graphics.BitmapFactory.decodeFile(path, o)
+                }.getOrNull()
+            } else null
+            val bg = when (snapshot.bgType) {
+                BackgroundType.SOLID -> snapshot.bgColor1
+                BackgroundType.GRADIENT -> blend(snapshot.bgColor1, snapshot.bgColor2, 0.5f)
+                BackgroundType.PHOTO -> photo?.let { ColorTools.average(it) }?.let { blend(it, 0xFF000000.toInt(), 0.3f) } ?: 0xFF000000.toInt()
+            }
+            val main = ColorTools.readableOn(bg, snapshot.mainColor, 4.5)
+            val wantAccent = (if (usePhotoAccent) photo?.let { ColorTools.vivid(it) } else null) ?: snapshot.accentColor
+            val accent = ColorTools.readableOn(bg, wantAccent, 3.0)
+            this.main.post {
+                if (main != style.mainColor || accent != style.accentColor) {
+                    update { it.copy(mainColor = main, accentColor = accent) }
+                    if (announce) Toast.makeText(this, R.string.kadran_auto_done, Toast.LENGTH_SHORT).show()
+                    recreateSwatches()
+                } else if (announce && !usePhotoAccent) Toast.makeText(this, R.string.studio_auto_none, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun blend(a: Int, b: Int, t: Float): Int = android.graphics.Color.rgb(
+        (android.graphics.Color.red(a) * (1 - t) + android.graphics.Color.red(b) * t).toInt(),
+        (android.graphics.Color.green(a) * (1 - t) + android.graphics.Color.green(b) * t).toInt(),
+        (android.graphics.Color.blue(a) * (1 - t) + android.graphics.Color.blue(b) * t).toInt(),
+    )
+
+    /** Renk düğmelerindeki seçim çerçevesini yeniler. */
+    private fun recreateSwatches() {
+        for (id in intArrayOf(R.id.kadran_ed_main, R.id.kadran_ed_accent)) {
+            val box = findViewById<LinearLayout>(id)
+            val sel = if (id == R.id.kadran_ed_main) style.mainColor else style.accentColor
+            val d = resources.displayMetrics.density
+            for (i in 0 until box.childCount) {
+                val v = box.getChildAt(i)
+                val c = v.tag as Int
+                val on = (c or 0xFF000000.toInt()) == (sel or 0xFF000000.toInt())
+                (v.background as? GradientDrawable)?.setStroke(((if (on) 4 else 1) * d).toInt(), if (on) Color.rgb(0x4F, 0xD1, 0xC5) else Color.GRAY)
             }
         }
     }

@@ -51,7 +51,7 @@ object StudioRenderer {
         }
     }
 
-    fun render(doc: HwtDocument, size: Int = doc.size, cal: Calendar = sample(), skip: Element? = null): Bitmap {
+    fun render(doc: HwtDocument, size: Int = doc.size, cal: Calendar = sample(), skip: Element? = null, only: ((Element) -> Boolean)? = null): Bitmap {
         val s = doc.size
         val out = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
@@ -59,6 +59,7 @@ object StudioRenderer {
         val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         for (e in doc.elements) {
             if (e === skip || e.widget === skip && skip != null) continue
+            if (only != null && !only(e)) continue
             runCatching { draw(canvas, doc, e, cal, p) }
         }
         val round = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)

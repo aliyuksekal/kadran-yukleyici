@@ -90,6 +90,41 @@ def manifest(s):
     return s
 
 
+def slim_devices(s):
+    """Huawei/Honor dışındaki saatlerin kodunu devre dışı bırakır.
+
+    Enum adları kalır (başka yerlerden ad ile anılıyorlar) ama hepsi boş "Unknown"
+    koordinatörüne bağlanır; böylece R8 kullanılmayan marka kodlarını APK'dan atar.
+    """
+    keep = re.compile(r"^(UNKNOWN|TEST|HUAWEI\w*|HONOR\w*)$")
+    count = 0
+
+    def repl(m):
+        nonlocal count
+        name = m.group(2)
+        if keep.match(name):
+            return m.group(0)
+        count += 1
+        return f"{m.group(1)}{name}(UnknownDeviceCoordinator::new)"
+
+    s = re.sub(r"(?m)^(    )([A-Z][A-Z0-9_]*)\(\w+::new\)", repl, s)
+    if count < 100:
+        sys.exit(f"patch.py: beklenenden az cihaz kapatıldı ({count})")
+    if "import nodomain.freeyourgadget.gadgetbridge.devices.UnknownDeviceCoordinator;" not in s:
+        s = s.replace("package nodomain.freeyourgadget.gadgetbridge.model;",
+                      "package nodomain.freeyourgadget.gadgetbridge.model;\n\nimport nodomain.freeyourgadget.gadgetbridge.devices.UnknownDeviceCoordinator;", 1)
+    print("patch.py: kapatılan cihaz türü:", count)
+    return s
+
+
+def slim_build(s):
+    # Sadece uygulamanın dilleri (APK'daki metin tablosunu çok küçültür)
+    s = must_sub(r"android \{", 'android {\n    androidResources {\n        localeFilters += listOf("en", "tr", "ru", "uz", "zh-rCN", "ko")\n    }', s)
+    return s
+
+
 edit("app/build.gradle.kts", gradle)
+edit("app/build.gradle.kts", slim_build)
+edit("app/src/main/java/nodomain/freeyourgadget/gadgetbridge/model/DeviceType.java", slim_devices)
 edit("app/src/main/AndroidManifest.xml", manifest)
 print("patch.py: tamam", version_name, version_code)

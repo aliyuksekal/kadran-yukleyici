@@ -136,4 +136,8 @@
     <string name="kadran_crop_reset">重置</string>
     <string name="kadran_crop_done">完成</string>
     <string name="kadran_crop_failed">无法打开图片。</string>
+    <string name="studio_auto">让颜色适配背景</string>
+    <string name="studio_auto_done">数字和指针颜色已适配背景。如不满意，请点“撤销”。</string>
+    <string name="studio_auto_none">颜色已经很清晰。</string>
+    <string name="kadran_auto_done">颜色已适配背景。</string>
 </resources>
