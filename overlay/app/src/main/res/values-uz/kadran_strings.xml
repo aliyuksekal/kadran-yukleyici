@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kadran_app_name">Siferblat o‘rnatuvchi</string>
+    <string name="kadran_subtitle">Huawei soatingizga .hwt siferblatlarni o‘rnating, Huawei Health kerak emas.</string>
+
+    <string name="kadran_card_watch_title">Soatingiz</string>
+    <string name="kadran_no_watch">Hali soat qo‘shilmagan</string>
+    <string name="kadran_state_disconnected">Ulanmagan</string>
+    <string name="kadran_state_connecting">Ulanmoqda…</string>
+    <string name="kadran_state_ready">Ulangan va tayyor</string>
+    <string name="kadran_btn_add_watch">Soat qo‘shish</string>
+    <string name="kadran_btn_connect">Ulanish</string>
+    <string name="kadran_btn_disconnect">Uzish</string>
+    <string name="kadran_pair_hint">Qo‘shishda ro‘yxatdan soatingizni tanlang. Huawei Health’dan ham foydalanmoqchi bo‘lsangiz, juftlashda Huawei hisob ID raqamini kiriting, aks holda soat qayta tiklashni so‘rashi mumkin.</string>
+
+    <string name="kadran_card_install_title">Siferblat o‘rnatish</string>
+    <string name="kadran_install_desc">Telefoningizdagi siferblat faylini (.hwt) tanlang. U Bluetooth orqali to‘g‘ridan-to‘g‘ri soatga yuboriladi.</string>
+    <string name="kadran_btn_pick">Siferblat tanlash va o‘rnatish</string>
+    <string name="kadran_install_need_connection">Avval soatingizni ulang.</string>
+    <string name="kadran_file_not_compatible">Bu faylni soatingizga o‘rnatib bo‘lmaydi. Modelingizga mos .hwt siferblatni tanlang.</string>
+
+    <string name="kadran_warning_title">Soatni yangilamang</string>
+    <string name="kadran_warning_text">HarmonyOS 6.1 va undan keyin Huawei faqat o‘z do‘konidagi siferblatlarni qabul qiladi. Huawei Health’da soatning avtomatik yangilanishini o‘chiring, aks holda o‘rnatish ishlamaydi.</string>
+
+    <string name="kadran_card_theme_title">Ko‘rinish</string>
+    <string name="kadran_theme_system">Tizim</string>
+    <string name="kadran_theme_light">Yorug‘</string>
+    <string name="kadran_theme_dark">Qorong‘i</string>
+
+    <string name="kadran_btn_advanced">Qo‘shimcha sozlamalar</string>
+    <string name="kadran_footer">Ochiq kodli, Gadgetbridge asosida (AGPLv3).\ngithub.com/aliyuksekal/kadran-yukleyici</string>
+
+    <string name="kadran_intro_title">Xush kelibsiz</string>
+    <string name="kadran_intro_step1_title">1. Soatingizni qo‘shing</string>
+    <string name="kadran_intro_step1_text">Ilova soatingiz bilan Bluetooth orqali to‘g‘ridan-to‘g‘ri bog‘lanadi. Internetga hech narsa yuborilmaydi.</string>
+    <string name="kadran_intro_step2_title">2. Siferblatni tanlang</string>
+    <string name="kadran_intro_step2_text">Ilovadagi tayyor siferblatlardan birini sozlang yoki telefoningizdagi .hwt faylni tanlang.</string>
+    <string name="kadran_intro_step3_title">3. Soatda paydo bo‘ladi</string>
+    <string name="kadran_intro_step3_text">Uzatish tugagach, siferblat soatga qo‘shiladi. Almashtirish uchun soat ekranini bosib turing.</string>
+    <string name="kadran_intro_start">Boshlash</string>
+    <string name="kadran_permissions_denied">Soatga ulanish uchun Bluetooth ruxsati kerak. Uni telefon sozlamalaridan berishingiz mumkin.</string>
+
+    <string name="kadran_face_probe">Sinov siferblati</string>
+    <string name="kadran_face_digital">Katta soat</string>
+    <string name="kadran_face_analog">Klassik</string>
+    <string name="kadran_face_minimal">Minimal</string>
+    <string name="kadran_tpl_probe">Oddiy raqamli · avval shuni o‘rnating</string>
+    <string name="kadran_tpl_digital">Raqamli</string>
+    <string name="kadran_tpl_analog">Strelkali</string>
+    <string name="kadran_tpl_minimal">Raqamli, sodda</string>
+    <string name="kadran_section_faces">Siferblatlaringiz</string>
+    <string name="kadran_btn_edit">Tahrirlash</string>
+    <string name="kadran_btn_send">Soatga yuborish</string>
+    <string name="kadran_btn_install_file">Fayldan .hwt o‘rnatish</string>
+    <string name="kadran_preparing">Siferblat tayyorlanmoqda…</string>
+    <string name="kadran_build_error">Siferblat yaratilmadi: %1$s</string>
+    <string name="kadran_editor_title">Siferblatni tahrirlash</string>
+    <string name="kadran_name_hint">Siferblat nomi</string>
+    <string name="kadran_bg">Fon</string>
+    <string name="kadran_bg_solid">Bir xil</string>
+    <string name="kadran_bg_gradient">Gradient</string>
+    <string name="kadran_bg_photo">Surat</string>
+    <string name="kadran_color1">1-rang</string>
+    <string name="kadran_color2">2-rang</string>
+    <string name="kadran_pick_photo">Surat tanlash</string>
+    <string name="kadran_main_color">Raqam va strelka rangi</string>
+    <string name="kadran_accent_color">Urg‘u rangi</string>
+    <string name="kadran_font">Shrift</string>
+    <string name="kadran_font_modern">Zamonaviy</string>
+    <string name="kadran_font_narrow">Tor</string>
+    <string name="kadran_font_digital">Raqamli</string>
+    <string name="kadran_font_classic">Klassik</string>
+    <string name="kadran_font_thin">Ingichka</string>
+    <string name="kadran_show_date">Sanani ko‘rsatish</string>
+    <string name="kadran_show_seconds">Soniya strelkasi</string>
+    <string name="kadran_reset">Asl holatga qaytarish</string>
+    <string name="kadran_save">Saqlash</string>
+    <string name="kadran_save_send">Saqlash va soatga yuborish</string>
+    <string name="kadran_saved">Saqlandi</string>
+</resources>

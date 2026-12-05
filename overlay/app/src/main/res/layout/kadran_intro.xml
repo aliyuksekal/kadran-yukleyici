@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="24dp"
+            android:contentDescription="@null"
+            android:src="@mipmap/ic_launcher" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/kadran_intro_title"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/kadran_subtitle"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <TextView
+            style="@style/KadranIntroStepTitle"
+            android:text="@string/kadran_intro_step1_title" />
+
+        <TextView
+            style="@style/KadranIntroStepText"
+            android:text="@string/kadran_intro_step1_text" />
+
+        <TextView
+            style="@style/KadranIntroStepTitle"
+            android:text="@string/kadran_intro_step2_title" />
+
+        <TextView
+            style="@style/KadranIntroStepText"
+            android:text="@string/kadran_intro_step2_text" />
+
+        <TextView
+            style="@style/KadranIntroStepTitle"
+            android:text="@string/kadran_intro_step3_title" />
+
+        <TextView
+            style="@style/KadranIntroStepText"
+            android:text="@string/kadran_intro_step3_text" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/kadran_intro_start"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/kadran_intro_start" />
+    </LinearLayout>
+</ScrollView>

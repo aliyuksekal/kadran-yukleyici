@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kadran_app_name">Установщик циферблатов</string>
+    <string name="kadran_subtitle">Устанавливайте циферблаты .hwt на часы Huawei без Huawei Health.</string>
+
+    <string name="kadran_card_watch_title">Ваши часы</string>
+    <string name="kadran_no_watch">Часы ещё не добавлены</string>
+    <string name="kadran_state_disconnected">Не подключены</string>
+    <string name="kadran_state_connecting">Подключение…</string>
+    <string name="kadran_state_ready">Подключены и готовы</string>
+    <string name="kadran_btn_add_watch">Добавить часы</string>
+    <string name="kadran_btn_connect">Подключить</string>
+    <string name="kadran_btn_disconnect">Отключить</string>
+    <string name="kadran_pair_hint">При добавлении выберите свои часы из списка. Если хотите и дальше пользоваться Huawei Health, введите при сопряжении ID аккаунта Huawei, иначе часы могут потребовать сброс.</string>
+
+    <string name="kadran_card_install_title">Установить циферблат</string>
+    <string name="kadran_install_desc">Выберите файл циферблата (.hwt) на телефоне. Он отправится прямо на часы по Bluetooth.</string>
+    <string name="kadran_btn_pick">Выбрать и установить</string>
+    <string name="kadran_install_need_connection">Сначала подключите часы.</string>
+    <string name="kadran_file_not_compatible">Этот файл нельзя установить на ваши часы. Выберите циферблат .hwt для вашей модели.</string>
+
+    <string name="kadran_warning_title">Не обновляйте часы</string>
+    <string name="kadran_warning_text">Начиная с HarmonyOS 6.1 Huawei принимает только циферблаты из своего магазина. Отключите автообновление часов в Huawei Health, иначе установка перестанет работать.</string>
+
+    <string name="kadran_card_theme_title">Оформление</string>
+    <string name="kadran_theme_system">Системное</string>
+    <string name="kadran_theme_light">Светлое</string>
+    <string name="kadran_theme_dark">Тёмное</string>
+
+    <string name="kadran_btn_advanced">Расширенные настройки</string>
+    <string name="kadran_footer">Открытый код, на основе Gadgetbridge (AGPLv3).\ngithub.com/aliyuksekal/kadran-yukleyici</string>
+
+    <string name="kadran_intro_title">Добро пожаловать</string>
+    <string name="kadran_intro_step1_title">1. Добавьте часы</string>
+    <string name="kadran_intro_step1_text">Приложение связывается с часами напрямую по Bluetooth. Ничего не отправляется в интернет.</string>
+    <string name="kadran_intro_step2_title">2. Выберите циферблат</string>
+    <string name="kadran_intro_step2_text">Настройте один из готовых циферблатов в приложении или выберите файл .hwt на телефоне.</string>
+    <string name="kadran_intro_step3_title">3. Он появится на часах</string>
+    <string name="kadran_intro_step3_text">После передачи циферблат добавится на часы. Чтобы сменить его, нажмите и удерживайте экран часов.</string>
+    <string name="kadran_intro_start">Начать</string>
+    <string name="kadran_permissions_denied">Для связи с часами нужно разрешение Bluetooth. Его можно выдать в настройках телефона.</string>
+
+    <string name="kadran_face_probe">Пробный циферблат</string>
+    <string name="kadran_face_digital">Крупное время</string>
+    <string name="kadran_face_analog">Классика</string>
+    <string name="kadran_face_minimal">Минимал</string>
+    <string name="kadran_tpl_probe">Простой цифровой · установите его первым</string>
+    <string name="kadran_tpl_digital">Цифровой</string>
+    <string name="kadran_tpl_analog">Стрелочный</string>
+    <string name="kadran_tpl_minimal">Цифровой, лаконичный</string>
+    <string name="kadran_section_faces">Ваши циферблаты</string>
+    <string name="kadran_btn_edit">Изменить</string>
+    <string name="kadran_btn_send">На часы</string>
+    <string name="kadran_btn_install_file">Установить файл .hwt</string>
+    <string name="kadran_preparing">Подготовка циферблата…</string>
+    <string name="kadran_build_error">Не удалось создать циферблат: %1$s</string>
+    <string name="kadran_editor_title">Редактор циферблата</string>
+    <string name="kadran_name_hint">Название циферблата</string>
+    <string name="kadran_bg">Фон</string>
+    <string name="kadran_bg_solid">Сплошной</string>
+    <string name="kadran_bg_gradient">Градиент</string>
+    <string name="kadran_bg_photo">Фото</string>
+    <string name="kadran_color1">Цвет 1</string>
+    <string name="kadran_color2">Цвет 2</string>
+    <string name="kadran_pick_photo">Выбрать фото</string>
+    <string name="kadran_main_color">Цвет цифр и стрелок</string>
+    <string name="kadran_accent_color">Акцентный цвет</string>
+    <string name="kadran_font">Шрифт</string>
+    <string name="kadran_font_modern">Современный</string>
+    <string name="kadran_font_narrow">Узкий</string>
+    <string name="kadran_font_digital">Цифровой</string>
+    <string name="kadran_font_classic">Классический</string>
+    <string name="kadran_font_thin">Тонкий</string>
+    <string name="kadran_show_date">Показывать дату</string>
+    <string name="kadran_show_seconds">Секундная стрелка</string>
+    <string name="kadran_reset">Сбросить</string>
+    <string name="kadran_save">Сохранить</string>
+    <string name="kadran_save_send">Сохранить и отправить на часы</string>
+    <string name="kadran_saved">Сохранено</string>
+</resources>

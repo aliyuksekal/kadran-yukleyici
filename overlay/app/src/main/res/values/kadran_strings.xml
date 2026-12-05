@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kadran_app_name">Watch Face Installer</string>
+    <string name="kadran_subtitle">Install .hwt watch faces on your Huawei watch, no Huawei Health needed.</string>
+
+    <string name="kadran_card_watch_title">Your watch</string>
+    <string name="kadran_no_watch">No watch added yet</string>
+    <string name="kadran_state_disconnected">Not connected</string>
+    <string name="kadran_state_connecting">Connecting…</string>
+    <string name="kadran_state_ready">Connected and ready</string>
+    <string name="kadran_btn_add_watch">Add watch</string>
+    <string name="kadran_btn_connect">Connect</string>
+    <string name="kadran_btn_disconnect">Disconnect</string>
+    <string name="kadran_pair_hint">When adding, pick your watch from the list. If you also want to keep using Huawei Health, enter your Huawei account ID during pairing; otherwise the watch may ask for a reset.</string>
+
+    <string name="kadran_card_install_title">Install a watch face</string>
+    <string name="kadran_install_desc">Pick a watch face file (.hwt) on your phone. It is sent straight to your watch over Bluetooth.</string>
+    <string name="kadran_btn_pick">Choose watch face and install</string>
+    <string name="kadran_install_need_connection">Connect your watch first.</string>
+    <string name="kadran_file_not_compatible">This file can\'t be installed on your watch. Choose a .hwt watch face made for your model.</string>
+
+    <string name="kadran_warning_title">Don\'t update your watch</string>
+    <string name="kadran_warning_text">From HarmonyOS 6.1 on, Huawei only accepts watch faces from its own store. Turn off automatic updates for your watch in Huawei Health, or installing will stop working.</string>
+
+    <string name="kadran_card_theme_title">Appearance</string>
+    <string name="kadran_theme_system">System</string>
+    <string name="kadran_theme_light">Light</string>
+    <string name="kadran_theme_dark">Dark</string>
+
+    <string name="kadran_btn_advanced">Advanced settings</string>
+    <string name="kadran_footer">Open source, based on Gadgetbridge (AGPLv3).\ngithub.com/aliyuksekal/kadran-yukleyici</string>
+
+    <string name="kadran_intro_title">Welcome</string>
+    <string name="kadran_intro_step1_title">1. Add your watch</string>
+    <string name="kadran_intro_step1_text">The app talks to your watch directly over Bluetooth. Nothing is sent to the internet.</string>
+    <string name="kadran_intro_step2_title">2. Choose a watch face</string>
+    <string name="kadran_intro_step2_text">Customise one of the ready-made faces in the app, or pick a .hwt file saved on your phone.</string>
+    <string name="kadran_intro_step3_title">3. It appears on your watch</string>
+    <string name="kadran_intro_step3_text">When the transfer finishes, the face is added to your watch. Long-press the watch screen to switch to it.</string>
+    <string name="kadran_intro_start">Start</string>
+    <string name="kadran_permissions_denied">Bluetooth permission is needed to reach your watch. You can allow it from the phone settings.</string>
+
+    <string name="kadran_face_probe">Test face</string>
+    <string name="kadran_face_digital">Big Time</string>
+    <string name="kadran_face_analog">Classic</string>
+    <string name="kadran_face_minimal">Minimal</string>
+    <string name="kadran_tpl_probe">Simple digital · install this one first</string>
+    <string name="kadran_tpl_digital">Digital</string>
+    <string name="kadran_tpl_analog">Analog</string>
+    <string name="kadran_tpl_minimal">Digital, clean</string>
+    <string name="kadran_section_faces">Your watch faces</string>
+    <string name="kadran_btn_edit">Edit</string>
+    <string name="kadran_btn_send">Send to watch</string>
+    <string name="kadran_btn_install_file">Install a .hwt file</string>
+    <string name="kadran_preparing">Preparing the watch face…</string>
+    <string name="kadran_build_error">Could not create the watch face: %1$s</string>
+    <string name="kadran_editor_title">Edit watch face</string>
+    <string name="kadran_name_hint">Watch face name</string>
+    <string name="kadran_bg">Background</string>
+    <string name="kadran_bg_solid">Solid</string>
+    <string name="kadran_bg_gradient">Gradient</string>
+    <string name="kadran_bg_photo">Photo</string>
+    <string name="kadran_color1">Colour 1</string>
+    <string name="kadran_color2">Colour 2</string>
+    <string name="kadran_pick_photo">Choose photo</string>
+    <string name="kadran_main_color">Digit and hand colour</string>
+    <string name="kadran_accent_color">Accent colour</string>
+    <string name="kadran_font">Font</string>
+    <string name="kadran_font_modern">Modern</string>
+    <string name="kadran_font_narrow">Narrow</string>
+    <string name="kadran_font_digital">Digital</string>
+    <string name="kadran_font_classic">Classic</string>
+    <string name="kadran_font_thin">Thin</string>
+    <string name="kadran_show_date">Show date</string>
+    <string name="kadran_show_seconds">Second hand</string>
+    <string name="kadran_reset">Reset to default</string>
+    <string name="kadran_save">Save</string>
+    <string name="kadran_save_send">Save and send to watch</string>
+    <string name="kadran_saved">Saved</string>
+</resources>

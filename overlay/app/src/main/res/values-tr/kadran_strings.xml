@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kadran_app_name">Kadran Yükleyici</string>
+    <string name="kadran_subtitle">Huawei saatine .hwt kadranları yükle, Huawei Health gerekmez.</string>
+
+    <string name="kadran_card_watch_title">Saatin</string>
+    <string name="kadran_no_watch">Henüz saat eklenmedi</string>
+    <string name="kadran_state_disconnected">Bağlı değil</string>
+    <string name="kadran_state_connecting">Bağlanıyor…</string>
+    <string name="kadran_state_ready">Bağlı ve hazır</string>
+    <string name="kadran_btn_add_watch">Saati ekle</string>
+    <string name="kadran_btn_connect">Bağlan</string>
+    <string name="kadran_btn_disconnect">Bağlantıyı kes</string>
+    <string name="kadran_pair_hint">Eklerken listeden saatini seç. Huawei Health\'i de kullanmaya devam etmek istiyorsan eşleştirmede Huawei hesap kimliğini gir; girmezsen saat sıfırlama isteyebilir.</string>
+
+    <string name="kadran_card_install_title">Kadran yükle</string>
+    <string name="kadran_install_desc">Telefonundaki kadran dosyasını (.hwt) seç. Bluetooth ile doğrudan saatine gönderilir.</string>
+    <string name="kadran_btn_pick">Kadran seç ve yükle</string>
+    <string name="kadran_install_need_connection">Önce saatini bağla.</string>
+    <string name="kadran_file_not_compatible">Bu dosya saatine yüklenemiyor. Saatinin modeline uygun bir .hwt kadran seç.</string>
+
+    <string name="kadran_warning_title">Saatini güncelleme</string>
+    <string name="kadran_warning_text">HarmonyOS 6.1 ve sonrasında Huawei sadece kendi mağazasındaki kadranları kabul ediyor. Huawei Health\'te saatinin otomatik güncellemesini kapalı tut, yoksa yükleme çalışmaz.</string>
+
+    <string name="kadran_card_theme_title">Görünüm</string>
+    <string name="kadran_theme_system">Sistem</string>
+    <string name="kadran_theme_light">Açık</string>
+    <string name="kadran_theme_dark">Koyu</string>
+
+    <string name="kadran_btn_advanced">Gelişmiş ayarlar</string>
+    <string name="kadran_footer">Açık kaynak, Gadgetbridge tabanlı (AGPLv3).\ngithub.com/aliyuksekal/kadran-yukleyici</string>
+
+    <string name="kadran_intro_title">Hoş geldin</string>
+    <string name="kadran_intro_step1_title">1. Saatini ekle</string>
+    <string name="kadran_intro_step1_text">Uygulama saatinle Bluetooth üzerinden doğrudan konuşur. İnternete hiçbir şey gönderilmez.</string>
+    <string name="kadran_intro_step2_title">2. Kadranı seç</string>
+    <string name="kadran_intro_step2_text">Uygulamadaki hazır kadranlardan birini düzenle ya da telefonundaki .hwt dosyasını seç.</string>
+    <string name="kadran_intro_step3_title">3. Saatinde görünür</string>
+    <string name="kadran_intro_step3_text">Aktarım bitince kadran saatine eklenir. Geçmek için saat ekranına uzun bas.</string>
+    <string name="kadran_intro_start">Başla</string>
+    <string name="kadran_permissions_denied">Saatine ulaşmak için Bluetooth izni gerekiyor. Telefon ayarlarından izin verebilirsin.</string>
+
+    <string name="kadran_face_probe">Deneme kadranı</string>
+    <string name="kadran_face_digital">Büyük Saat</string>
+    <string name="kadran_face_analog">Klasik</string>
+    <string name="kadran_face_minimal">Minimal</string>
+    <string name="kadran_tpl_probe">Basit dijital · ilk önce bunu yükle</string>
+    <string name="kadran_tpl_digital">Dijital</string>
+    <string name="kadran_tpl_analog">Analog</string>
+    <string name="kadran_tpl_minimal">Dijital, sade</string>
+    <string name="kadran_section_faces">Kadranların</string>
+    <string name="kadran_btn_edit">Düzenle</string>
+    <string name="kadran_btn_send">Saate yükle</string>
+    <string name="kadran_btn_install_file">Dosyadan .hwt yükle</string>
+    <string name="kadran_preparing">Kadran hazırlanıyor…</string>
+    <string name="kadran_build_error">Kadran oluşturulamadı: %1$s</string>
+    <string name="kadran_editor_title">Kadranı düzenle</string>
+    <string name="kadran_name_hint">Kadran adı</string>
+    <string name="kadran_bg">Arka plan</string>
+    <string name="kadran_bg_solid">Düz</string>
+    <string name="kadran_bg_gradient">Geçiş</string>
+    <string name="kadran_bg_photo">Fotoğraf</string>
+    <string name="kadran_color1">Renk 1</string>
+    <string name="kadran_color2">Renk 2</string>
+    <string name="kadran_pick_photo">Fotoğraf seç</string>
+    <string name="kadran_main_color">Rakam ve ibre rengi</string>
+    <string name="kadran_accent_color">Vurgu rengi</string>
+    <string name="kadran_font">Yazı tipi</string>
+    <string name="kadran_font_modern">Modern</string>
+    <string name="kadran_font_narrow">Dar</string>
+    <string name="kadran_font_digital">Dijital</string>
+    <string name="kadran_font_classic">Klasik</string>
+    <string name="kadran_font_thin">İnce</string>
+    <string name="kadran_show_date">Tarihi göster</string>
+    <string name="kadran_show_seconds">Saniye ibresi</string>
+    <string name="kadran_reset">Varsayılana dön</string>
+    <string name="kadran_save">Kaydet</string>
+    <string name="kadran_save_send">Kaydet ve saate yükle</string>
+    <string name="kadran_saved">Kaydedildi</string>
+</resources>
