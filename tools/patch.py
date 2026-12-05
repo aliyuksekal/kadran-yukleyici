@@ -91,6 +91,12 @@ def manifest(s):
             android:label="@string/kadran_crop_title" />
 """
     s = must_sub(r'(<activity\s+android:name="\.activities\.ControlCenterv2")', ours + r"        \1", s)
+    # Gadgetbridge internet iznini bilerek kaldırıyor; "Huawei kimliğimi bul" ekranı için gerekli
+    s = must_sub(
+        r'<uses-permission android:name="android\.permission\.INTERNET" tools:node="remove" />',
+        '<uses-permission android:name="android.permission.INTERNET" />',
+        s,
+    )
     return s
 
 
