@@ -52,8 +52,23 @@ class HuaweiIdActivity : AbstractGBActivity() {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
+        // Masaüstü sitesi: mobil site girişten sonra Huawei Cloud uygulamasını açmaya çalışıyor (hicloud://)
+        web.settings.userAgentString = DESKTOP_UA
+        web.settings.useWideViewPort = true
+        web.settings.loadWithOverviewMode = true
+        web.settings.builtInZoomControls = true
+        web.settings.displayZoomControls = false
         web.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView?, url: String?) = check()
+
+            override fun shouldOverrideUrlLoading(view: WebView?, request: android.webkit.WebResourceRequest?): Boolean {
+                val scheme = request?.url?.scheme?.lowercase()
+                if (scheme == "http" || scheme == "https") return false
+                // hicloud:// gibi uygulama adresleri: açma, girişten sonra çerezlere bak
+                check()
+                if (found == null && request?.isForMainFrame == true) view?.loadUrl(URL)
+                return true
+            }
         }
         web.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, p: Int) {
@@ -83,7 +98,11 @@ class HuaweiIdActivity : AbstractGBActivity() {
     private fun check() {
         if (found != null) return
         val cm = CookieManager.getInstance()
-        val all = listOf("https://cloud.huawei.com", "https://cloud.huawei.com/", "https://huawei.com", "https://id.cloud.huawei.com")
+        val all = listOf(
+            "https://cloud.huawei.com", "https://cloud.huawei.com/", "https://huawei.com",
+            "https://id.cloud.huawei.com", "https://id5.cloud.huawei.com", "https://id1.cloud.huawei.com",
+            "https://id7.cloud.huawei.com", "https://id8.cloud.huawei.com",
+        )
             .mapNotNull { cm.getCookie(it) }.joinToString("; ")
         val id = Regex("(?:^|;\\s*)userId=(\\d{12,20})").find(all)?.groupValues?.get(1) ?: return
         found = id
@@ -108,6 +127,8 @@ class HuaweiIdActivity : AbstractGBActivity() {
 
     companion object {
         private const val URL = "https://cloud.huawei.com/"
+        private const val DESKTOP_UA =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
         /** Gadgetbridge HuaweiConstants.PREF_HUAWEI_ACCOUNT */
         private const val HUAWEI_ACCOUNT_PREF = "huawei_account"
     }
