@@ -140,4 +140,12 @@
     <string name="studio_auto_done">숫자와 바늘 색상을 배경에 맞췄습니다. 마음에 들지 않으면 실행 취소를 누르세요.</string>
     <string name="studio_auto_none">색상이 이미 잘 보입니다.</string>
     <string name="kadran_auto_done">배경에 맞게 색상을 조정했습니다.</string>
+    <string name="hid_title">내 Huawei ID 찾기</string>
+    <string name="hid_info">Huawei 계정으로 Huawei Cloud에 로그인하세요. 앱은 페이지에서 계정 ID만 읽고 다른 것은 저장하지 않으며, 이 화면을 나가면 Huawei 로그인 정보가 삭제됩니다.</string>
+    <string name="hid_found">내 Huawei 계정 ID</string>
+    <string name="hid_next">Huawei Health와 이 앱에서 모두 시계를 쓰려면 “시계에 저장”을 누른 뒤 “시계 추가”로 시계를 다시 추가하세요. 페어링 화면에 ID를 붙여 넣을 수도 있습니다.</string>
+    <string name="hid_copy">복사</string>
+    <string name="hid_save">시계에 저장</string>
+    <string name="hid_copied">ID를 복사했습니다.</string>
+    <string name="hid_saved">시계용 ID를 저장했습니다. 초기화 없이 페어링하려면 시계를 다시 추가하세요.</string>
 </resources>

@@ -146,4 +146,12 @@
     <string name="studio_auto_done">Raqam va strelka ranglari fonga moslandi. Yoqmasa, Bekor qilish tugmasini bosing.</string>
     <string name="studio_auto_none">Ranglar allaqachon yaxshi o‘qiladi.</string>
     <string name="kadran_auto_done">Ranglar fonga moslandi.</string>
+    <string name="hid_title">Huawei ID ni topish</string>
+    <string name="hid_info">Huawei hisobingiz bilan Huawei Cloud’ga kiring. Ilova sahifadan faqat hisob ID ni o‘qiydi va boshqa hech narsani saqlamaydi; bu ekrandan chiqqaningizda Huawei sessiyasi o‘chiriladi.</string>
+    <string name="hid_found">Huawei hisob ID ingiz</string>
+    <string name="hid_next">Soatni ham Huawei Health, ham shu ilova bilan ishlatish uchun: «Soat uchun saqlash»ni bosing, so‘ng soatni «Soat qo‘shish» orqali qayta qo‘shing. ID ni juftlash ekraniga ham qo‘yishingiz mumkin.</string>
+    <string name="hid_copy">Nusxalash</string>
+    <string name="hid_save">Soat uchun saqlash</string>
+    <string name="hid_copied">ID nusxalandi.</string>
+    <string name="hid_saved">ID soatingiz uchun saqlandi. Qayta tiklamasdan juftlash uchun soatni qayta qo‘shing.</string>
 </resources>

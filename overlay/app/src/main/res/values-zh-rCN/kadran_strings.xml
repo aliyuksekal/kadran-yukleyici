@@ -140,4 +140,12 @@
     <string name="studio_auto_done">数字和指针颜色已适配背景。如不满意，请点“撤销”。</string>
     <string name="studio_auto_none">颜色已经很清晰。</string>
     <string name="kadran_auto_done">颜色已适配背景。</string>
+    <string name="hid_title">查找我的华为帐号 ID</string>
+    <string name="hid_info">使用华为帐号登录华为云空间。应用只从页面读取帐号 ID，不保存其他内容；离开此页面时华为登录状态会被清除。</string>
+    <string name="hid_found">你的华为帐号 ID</string>
+    <string name="hid_next">若要同时用华为运动健康和本应用连接手表：点“保存到手表”，然后用“添加手表”重新添加手表。也可以在配对界面粘贴此 ID。</string>
+    <string name="hid_copy">复制</string>
+    <string name="hid_save">保存到手表</string>
+    <string name="hid_copied">ID 已复制。</string>
+    <string name="hid_saved">ID 已保存到手表。重新添加手表即可免恢复出厂设置配对。</string>
 </resources>

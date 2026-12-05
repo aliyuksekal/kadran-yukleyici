@@ -146,4 +146,12 @@
     <string name="studio_auto_done">Digit and hand colours were matched to the background. Use Undo if you don\'t like it.</string>
     <string name="studio_auto_none">The colours are already easy to read.</string>
     <string name="kadran_auto_done">Colours were matched to the background.</string>
+    <string name="hid_title">Find my Huawei ID</string>
+    <string name="hid_info">Sign in to Huawei Cloud with your Huawei account. The app only reads your account ID from the page and keeps nothing else; your Huawei session is removed when you leave this screen.</string>
+    <string name="hid_found">Your Huawei account ID</string>
+    <string name="hid_next">To use the watch with both Huawei Health and this app: tap “Save for watch”, then add the watch again with “Add watch”. You can also paste the ID in the pairing screen.</string>
+    <string name="hid_copy">Copy</string>
+    <string name="hid_save">Save for watch</string>
+    <string name="hid_copied">ID copied.</string>
+    <string name="hid_saved">ID saved for your watch. Add the watch again to pair without a reset.</string>
 </resources>

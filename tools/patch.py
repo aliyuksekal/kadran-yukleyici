@@ -82,6 +82,10 @@ def manifest(s):
             android:parentActivityName="com.matali.kadran.KadranActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name="com.matali.kadran.HuaweiIdActivity"
+            android:exported="false"
+            android:label="@string/hid_title" />
+        <activity
             android:name="com.matali.kadran.studio.CropActivity"
             android:exported="false"
             android:label="@string/kadran_crop_title" />

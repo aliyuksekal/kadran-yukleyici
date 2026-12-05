@@ -146,4 +146,12 @@
     <string name="studio_auto_done">Rakam ve ibre renkleri arka plana uyduruldu. Beğenmezsen Geri al\'a bas.</string>
     <string name="studio_auto_none">Renkler zaten okunuyor.</string>
     <string name="kadran_auto_done">Renkler arka plana uyduruldu.</string>
+    <string name="hid_title">Huawei kimliğimi bul</string>
+    <string name="hid_info">Huawei hesabınla Huawei Cloud\'a giriş yap. Uygulama sayfadan sadece hesap kimliğini okur, başka bir şey saklamaz; bu ekrandan çıkınca Huawei oturumu silinir.</string>
+    <string name="hid_found">Huawei hesap kimliğin</string>
+    <string name="hid_next">Saati hem Huawei Health hem bu uygulamayla kullanmak için: “Saate kaydet”e bas, sonra saati “Saati ekle” ile yeniden ekle. Kimliği eşleştirme ekranına yapıştırabilirsin de.</string>
+    <string name="hid_copy">Kopyala</string>
+    <string name="hid_save">Saate kaydet</string>
+    <string name="hid_copied">Kimlik kopyalandı.</string>
+    <string name="hid_saved">Kimlik saatin için kaydedildi. Sıfırlamadan eşleştirmek için saati yeniden ekle.</string>
 </resources>

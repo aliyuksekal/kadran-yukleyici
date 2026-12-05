@@ -77,6 +77,9 @@ class KadranActivity : AbstractGBActivity() {
             if (Watch.ready(Watch.current())) pickFile.launch(arrayOf("*/*"))
             else Toast.makeText(this, R.string.kadran_install_need_connection, Toast.LENGTH_LONG).show()
         }
+        findViewById<MaterialButton>(R.id.kadran_find_id).setOnClickListener {
+            startActivity(Intent(this, HuaweiIdActivity::class.java))
+        }
         findViewById<MaterialButton>(R.id.studio_open_hwt).setOnClickListener { openHwt.launch(arrayOf("*/*")) }
         findViewById<MaterialButton>(R.id.studio_from_mine).setOnClickListener { startFromMine() }
         findViewById<MaterialButton>(R.id.kadran_advanced).setOnClickListener {

@@ -146,4 +146,12 @@
     <string name="studio_auto_done">Цвета цифр и стрелок подобраны к фону. Если не нравится, нажмите «Отменить».</string>
     <string name="studio_auto_none">Цвета уже хорошо читаются.</string>
     <string name="kadran_auto_done">Цвета подобраны к фону.</string>
+    <string name="hid_title">Найти мой Huawei ID</string>
+    <string name="hid_info">Войдите в Huawei Cloud с аккаунтом Huawei. Приложение читает со страницы только ID аккаунта и ничего больше не хранит; сеанс Huawei удаляется при выходе с этого экрана.</string>
+    <string name="hid_found">ID вашего аккаунта Huawei</string>
+    <string name="hid_next">Чтобы пользоваться часами и в Huawei Health, и в этом приложении: нажмите «Сохранить для часов», затем снова добавьте часы через «Добавить часы». ID можно также вставить на экране сопряжения.</string>
+    <string name="hid_copy">Копировать</string>
+    <string name="hid_save">Сохранить для часов</string>
+    <string name="hid_copied">ID скопирован.</string>
+    <string name="hid_saved">ID сохранён для часов. Добавьте часы снова, чтобы выполнить сопряжение без сброса.</string>
 </resources>
